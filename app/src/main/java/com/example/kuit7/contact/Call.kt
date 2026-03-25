@@ -1,4 +1,4 @@
-package com.example.kuit7
+package com.example.kuit7.contact
 
 data class Call(
     val image: Int,

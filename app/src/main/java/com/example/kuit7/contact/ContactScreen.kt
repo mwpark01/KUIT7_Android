@@ -1,4 +1,4 @@
-package com.example.kuit7
+package com.example.kuit7.contact
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -22,6 +23,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.kuit7.R
 
 @Composable
 fun ContactScreen(modifier: Modifier = Modifier) {
@@ -29,25 +31,74 @@ fun ContactScreen(modifier: Modifier = Modifier) {
         Call(
             image = R.drawable.image1,
             name = "박서연",
-            phone = "010 - 1234 - 5678"
+            phone = "010-1234-5678"
         ),
         Call(
             image = R.drawable.image2,
             name = "김건국",
-            phone = "010 - 1234 - 5678"
+            phone = "010-1234-5678"
         ),
         Call(
             image = R.drawable.image3,
             name = "홍길동",
-            phone = "010 - 1234 - 5678"
+            phone = "010-1234-5678"
         ),
+        Call(
+            image = R.drawable.image1,
+            name = "이지은",
+            phone = "010-1234-5678"
+        ),
+        Call(
+            image = R.drawable.image2,
+            name = "최승우",
+            phone = "010-1234-5678"
+        ),
+        Call(
+            image = R.drawable.image3,
+            name = "이준호",
+            phone = "010-1234-5678"
+        ),
+        Call(
+            image = R.drawable.image1,
+            name = "김하윤",
+            phone = "010-1234-5678"
+        ),
+        Call(
+            image = R.drawable.image2,
+            name = "정민수",
+            phone = "010-1234-5678"
+        ),
+        Call(
+            image = R.drawable.image3,
+            name = "강현우",
+            phone = "010-1234-5678"
+        ),
+        Call(
+            image = R.drawable.image1,
+            name = "윤아름",
+            phone = "010-1234-5678"
+        ),
+        Call(
+            image = R.drawable.image2,
+            name = "조경훈",
+            phone = "010-1234-5678"
+        ),
+        Call(
+            image = R.drawable.image3,
+            name = "임태양",
+            phone = "010-1234-5678"
+        )
     )
 
     Column(
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier
+            .fillMaxWidth()
+            .navigationBarsPadding()
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 20.dp),
             horizontalArrangement = Arrangement.Start
         ) {
             Text("연락처",
@@ -58,10 +109,14 @@ fun ContactScreen(modifier: Modifier = Modifier) {
 
         Spacer(modifier = Modifier.height(42.dp))
 
-        LazyColumn(modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp)) {
+        LazyColumn(modifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = 20.dp)) {
             items(callList) { call ->
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Image(
@@ -78,7 +133,6 @@ fun ContactScreen(modifier: Modifier = Modifier) {
                         Text(call.phone, fontSize = 16.sp)
                     }
                 }
-                Spacer(modifier = modifier.height(8.dp))
                 HorizontalDivider(thickness = 1.dp)
             }
         }
