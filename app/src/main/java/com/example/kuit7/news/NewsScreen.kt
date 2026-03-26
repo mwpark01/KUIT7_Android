@@ -5,12 +5,16 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -84,6 +88,41 @@ fun NewsScreen(modifier: Modifier = Modifier) {
             description = "'We keep rising to new challenges:' For churches hit by",
             news = news[2],
             createdAt = "4h ago"
+        ),
+        Article(
+            image = R.drawable.image4,
+            category = "Europe",
+            description = "Ukraine's President Zelensky to BBC: Blood money being paid...",
+            news = news[0],
+            createdAt = "14m ago"
+        ),
+        Article(
+            image = R.drawable.image5,
+            category = "Travel",
+            description = "Her train broke down. Her phone died. And then she met her..",
+            news = news[1],
+            createdAt = "1h ago"
+        ),
+        Article(
+            image = R.drawable.image6,
+            category = "Europe",
+            description = "Russian warship: Moskva sinks in Black Sea",
+            news = news[0],
+            createdAt = "4h ago"
+        ),
+        Article(
+            image = R.drawable.image7,
+            category = "Money",
+            description = "Wind power produced more electricity than coal and nucle...",
+            news = news[2],
+            createdAt = "4h ago"
+        ),
+        Article(
+            image = R.drawable.image8,
+            category = "Life",
+            description = "'We keep rising to new challenges:' For churches hit by",
+            news = news[2],
+            createdAt = "4h ago"
         )
     )
 
@@ -93,17 +132,23 @@ fun NewsScreen(modifier: Modifier = Modifier) {
 
     Column(
         modifier = Modifier
+            .windowInsetsPadding(WindowInsets.safeDrawing)
             .padding(24.dp)
-            .fillMaxWidth()
-            .fillMaxHeight()
+            .fillMaxSize()
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.Center
         ) {
-            Text("Ka📃ar", fontSize = 30.sp, color = Color(0xFF1877F2), fontWeight = FontWeight.Bold)
-            Spacer(modifier = Modifier.height(56.dp))
+            Image(
+                painter = painterResource(R.drawable.news_main_image),
+                contentDescription = null,
+                modifier = Modifier
+                    .size(width = 99.dp, height = 30.dp)
+            )
         }
+
+        Spacer(modifier = Modifier.height(42.dp))
 
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -174,19 +219,31 @@ fun NewsScreen(modifier: Modifier = Modifier) {
                                 Image(
                                     painter = painterResource(article.news.image),
                                     contentDescription = null,
+                                    contentScale = ContentScale.Crop,
                                     modifier = Modifier
                                         .size(20.dp)
                                         .clip(RoundedCornerShape(10.dp))
                                 )
+
                                 Spacer(modifier = Modifier.width(4.dp))
+
                                 Text(
                                     article.news.name,
                                     fontSize = 13.sp,
                                     fontWeight = FontWeight.Bold
                                 )
+
                                 Spacer(modifier = Modifier.width(8.dp))
-                                Text("🕒")
+
+                                Image(
+                                    painter = painterResource(R.drawable.baseline_access_time_24),
+                                    contentDescription = null,
+                                    contentScale = ContentScale.Crop,
+                                    modifier = Modifier
+                                        .size(20.dp)
+                                )
                                 Spacer(modifier = Modifier.width(4.dp))
+
                                 Text(article.createdAt, fontSize = 13.sp, color = Color.Gray)
                             }
 
